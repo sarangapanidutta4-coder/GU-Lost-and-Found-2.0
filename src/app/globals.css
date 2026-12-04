@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[#f6f9fc] font-sans text-navy-900 antialiased; }
+  :focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
+  h1, h2, h3 { @apply font-display; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .prose-gu { @apply space-y-4 text-[15px] leading-7 text-navy-700; }
+  .prose-gu h2 { @apply mt-8 text-xl font-extrabold text-navy-900; }
+  .prose-gu ul { @apply list-disc space-y-1.5 pl-5; }
+  .prose-gu a { @apply font-semibold text-cyan-700 underline-offset-2 hover:underline; }
+  .hero-grid {
+    background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    background: radial-gradient(ellipse at 78% 35%, rgba(6,182,212,0.20), transparent 38%), radial-gradient(ellipse at 15% 90%, rgba(56,110,168,0.22), transparent 45%);
+  }
+}
