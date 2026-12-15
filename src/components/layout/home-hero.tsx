@@ -23,8 +23,9 @@ export function HomeHero({ featured }: { featured?: Item }) {
       </svg>
       <div className="container-page relative z-10 mx-auto grid max-w-7xl items-center gap-10 py-12 sm:py-16 lg:min-h-[600px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
         <div className="max-w-2xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-gold-400" aria-hidden /> Gauhati University <span className="text-white/50">/</span> Jalukbari Campus
+          <p className="mb-5 flex items-center gap-2 text-sm font-semibold tracking-wide text-white/85 sm:text-base">
+            <MapPin className="h-4 w-4 shrink-0 text-gold-300" aria-hidden />
+            <span>Gauhati University, Jalukbari, Guwahati 781014, Assam, India</span>
           </p>
           <h1 className="font-display text-[2.65rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.4rem]">
             Lost something on <span className="text-cyan-300">campus?</span>
