@@ -9,8 +9,10 @@ export const metadata: Metadata = { title: "Profile", robots: { index: false } }
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
-  const { user, profile } = await requireUser("/dashboard/profile");
-  const settings = await getSettings();
+  const [{ user, profile }, settings] = await Promise.all([
+    requireUser("/dashboard/profile"),
+    getSettings(),
+  ]);
   const domain = user.email?.split("@")[1]?.toLowerCase() ?? "";
   const verified = settings.allowed_email_domains.some((d) => domain === d.toLowerCase() || domain.endsWith(`.${d.toLowerCase()}`));
   return (

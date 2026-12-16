@@ -10,8 +10,10 @@ export const metadata: Metadata = { title: "Report a Found Item" };
 export const dynamic = "force-dynamic";
 
 export default async function ReportFoundPage() {
-  const { profile, user } = await requireUser("/report/found");
-  const categories = await getCategories();
+  const [{ profile, user }, categories] = await Promise.all([
+    requireUser("/report/found"),
+    getCategories(),
+  ]);
   return (
     <div className="container-page max-w-3xl py-8 sm:py-10">
       <PageHeader title="Report a found item" description="Thank you for helping a fellow student. Leave out any detail only the real owner would know." />

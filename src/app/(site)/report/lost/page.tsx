@@ -10,8 +10,10 @@ export const metadata: Metadata = { title: "Report a Lost Item" };
 export const dynamic = "force-dynamic";
 
 export default async function ReportLostPage() {
-  const { profile, user } = await requireUser("/report/lost");
-  const categories = await getCategories();
+  const [{ profile, user }, categories] = await Promise.all([
+    requireUser("/report/lost"),
+    getCategories(),
+  ]);
   return (
     <div className="container-page max-w-3xl py-8 sm:py-10">
       <PageHeader title="Report a lost item" description="The more detail you give, the easier it is to match your item. Required fields are marked *." />

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/env";
 import { PAGE_SIZE } from "@/lib/constants";
@@ -61,7 +62,10 @@ export async function searchItems(p: SearchParams, fixedType?: "lost" | "found")
   if (!isConfigured()) return empty;
   try {
     const supabase = createClient();
-    const [cats, locs] = await Promise.all([getCategories(true), getLocations(true)]);
+    const [cats, locs] = await Promise.all([
+      p.category ? getCategories(true) : Promise.resolve([]),
+      p.hostel || p.location ? getLocations(true) : Promise.resolve([]),
+    ]);
     const type = fixedType ?? p.type;
     const words = clean(p.q ?? "").toLowerCase().split(" ").filter(Boolean).slice(0, 6);
     const relevance = p.sort === "relevance" && words.length > 0;
@@ -131,7 +135,7 @@ export async function getRecentItems(limit = 8): Promise<Item[]> {
   }
 }
 
-export async function getItem(id: string): Promise<Item | null> {
+export const getItem = cache(async (id: string): Promise<Item | null> => {
   if (!isConfigured() || !/^[0-9a-f-]{36}$/i.test(id)) return null;
   try {
     const { data } = await createClient().from("items").select(ITEM_SELECT).eq("id", id).maybeSingle();
@@ -139,7 +143,7 @@ export async function getItem(id: string): Promise<Item | null> {
   } catch {
     return null;
   }
-}
+});
 
 export async function getRelatedItems(item: Item, limit = 4): Promise<Item[]> {
   if (!isConfigured()) return [];

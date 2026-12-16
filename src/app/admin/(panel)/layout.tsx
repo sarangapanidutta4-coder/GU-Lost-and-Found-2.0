@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { LogOut } from "lucide-react";
 import { Logo } from "@/components/layout/navbar";
 import { AdminSidebar } from "@/components/ui/admin-sidebar";
@@ -9,13 +10,17 @@ import { getAnalytics } from "@/services/admin";
 export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin · Lost & Found, GU" }, robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { user } = await requireAdmin();
+async function AdminSidebarWithBadges() {
   const a = await getAnalytics();
   const badges: Record<string, number> = {
     "/admin/moderation": (a?.pending_reports ?? 0) + (a?.open_abuse_reports ?? 0) + (a?.flagged ?? 0),
     "/admin/claims": a?.pending_claims ?? 0,
   };
+  return <AdminSidebar badges={badges} />;
+}
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { user } = await requireAdmin();
   return (
     <div className="min-h-screen bg-[#f6f9fc]">
       <SetupBanner />
@@ -31,7 +36,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </header>
       <div className="container-page mx-auto grid max-w-[1400px] gap-6 py-6 lg:grid-cols-[15rem_1fr]">
-        <AdminSidebar badges={badges} />
+        <Suspense fallback={<AdminSidebar />}>
+          <AdminSidebarWithBadges />
+        </Suspense>
         <main id="main" className="min-w-0">{children}</main>
       </div>
     </div>

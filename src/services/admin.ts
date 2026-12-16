@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/env";
 import { ITEM_SELECT } from "@/services/items";
@@ -14,12 +15,12 @@ export interface Paged<T> {
   pageCount: number;
 }
 
-export async function getAnalytics(): Promise<AdminAnalytics | null> {
+export const getAnalytics = cache(async (): Promise<AdminAnalytics | null> => {
   if (!isConfigured()) return null;
   const { data, error } = await createClient().rpc("get_admin_analytics");
   if (error) return null;
   return data as AdminAnalytics;
-}
+});
 
 export async function adminListItems(opts: { status?: string; type?: string; q?: string; page?: number }): Promise<Paged<Item>> {
   const page = Math.max(1, opts.page ?? 1);

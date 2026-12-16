@@ -47,10 +47,12 @@ function Detail({ icon: Icon, label, value }: { icon: typeof MapPin; label: stri
 }
 
 export default async function ItemPage({ params }: Props) {
-  const item = await getItem(params.id);
+  const [item, { user, profile, isAdmin }] = await Promise.all([
+    getItem(params.id),
+    getCurrentProfile(),
+  ]);
   if (!item) notFound();
 
-  const { user, profile, isAdmin } = await getCurrentProfile();
   const isOwner = !!user && user.id === item.user_id;
   const isPublic = ["approved", "recovered"].includes(item.status);
   if (!isPublic && !isOwner && !isAdmin) notFound();
