@@ -1,6 +1,6 @@
 {
-  "name": "gu-lost-found",
-  "version": "2.0.0",
+  "name": "lost-found-gu",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
