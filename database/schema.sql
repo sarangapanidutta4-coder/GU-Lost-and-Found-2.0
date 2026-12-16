@@ -1,5 +1,5 @@
 -- =====================================================================
--- GU Lost & Found 2.0 — database schema, RLS, triggers, storage
+-- Lost & Found, GU — database schema, RLS, triggers, storage
 -- Run once in: Supabase Dashboard > SQL Editor > New query > Run
 -- Then run database/seed.sql (reference data) and, optionally,
 -- database/demo_data.sql (fictional demo items).

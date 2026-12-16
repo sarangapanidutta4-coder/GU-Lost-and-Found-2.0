@@ -3,13 +3,13 @@ import Link from "next/link";
 import { StaticPage } from "@/components/layout/static-page";
 import { SITE } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "About", description: "GU Lost & Found 2.0 is a community-powered lost and found platform for Gauhati University." };
+export const metadata: Metadata = { title: "About", description: "Lost & Found, GU is a community-powered lost and found platform for Gauhati University." };
 
 export default function AboutPage() {
   return (
-    <StaticPage title="About GU Lost & Found 2.0" intro="Find. Report. Recover. A smarter way to manage lost and found items across the GU campus.">
+    <StaticPage title="About Lost & Found, GU" intro="Find. Report. Recover. A smarter way to manage lost and found items across the GU campus.">
       <p>
-        For years, lost IDs, wallets, books and phones at Gauhati University have travelled through chat groups where posts get buried within hours. GU Lost &amp; Found 2.0 turns that
+        For years, lost IDs, wallets, books and phones at Gauhati University have travelled through chat groups where posts get buried within hours. Lost &amp; Found, GU turns that
         informal group into a proper, searchable platform so that items and owners can find each other quickly and safely.
       </p>
       <h2>What makes it different</h2>

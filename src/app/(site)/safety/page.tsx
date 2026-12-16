@@ -4,7 +4,7 @@ import { ShieldAlert } from "lucide-react";
 import { StaticPage } from "@/components/layout/static-page";
 import { SITE } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "Safety & Privacy", description: "How GU Lost & Found 2.0 protects your privacy and how to recover items safely." };
+export const metadata: Metadata = { title: "Safety & Privacy", description: "How Lost & Found, GU protects your privacy and how to recover items safely." };
 
 export default function SafetyPage() {
   return (

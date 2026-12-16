@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StaticPage } from "@/components/layout/static-page";
 import { ContactForm } from "@/components/layout/contact-form";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact the GU Lost & Found 2.0 team." };
+export const metadata: Metadata = { title: "Contact", description: "Contact the Lost & Found, GU team." };
 
 export default function ContactPage({ searchParams }: { searchParams: { topic?: string } }) {
   const abuse = searchParams.topic === "abuse";

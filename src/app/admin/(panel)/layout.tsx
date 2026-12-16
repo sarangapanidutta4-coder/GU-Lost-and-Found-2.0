@@ -6,7 +6,7 @@ import { SetupBanner } from "@/components/layout/setup-banner";
 import { requireAdmin } from "@/lib/auth";
 import { getAnalytics } from "@/services/admin";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin · GU Lost & Found" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin · Lost & Found, GU" }, robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

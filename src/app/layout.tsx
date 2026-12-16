@@ -9,19 +9,19 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "GU Lost & Found 2.0 | Gauhati University", template: "%s | GU Lost & Found 2.0" },
+  title: { default: "Lost & Found, GU | Gauhati University", template: "%s | Lost & Found, GU" },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: ["Gauhati University", "lost and found", "GU", "Guwahati", "campus", "lost items", "found items"],
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "GU Lost & Found 2.0 | Gauhati University",
+    title: "Lost & Found, GU | Gauhati University",
     description: SITE.description,
     locale: "en_IN",
     images: ["/gu-lost-found-logo.png"],
   },
-  twitter: { card: "summary_large_image", title: "GU Lost & Found 2.0 | Gauhati University", description: SITE.description, images: ["/gu-lost-found-logo.png"] },
+  twitter: { card: "summary_large_image", title: "Lost & Found, GU | Gauhati University", description: SITE.description, images: ["/gu-lost-found-logo.png"] },
   icons: { icon: "/gu-lost-found-logo.png", apple: "/gu-lost-found-logo.png" },
   robots: { index: true, follow: true },
 };

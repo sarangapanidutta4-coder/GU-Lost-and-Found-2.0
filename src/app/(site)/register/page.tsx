@@ -7,7 +7,7 @@ import { FormMessage } from "@/components/ui/form";
 import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 
-export const metadata: Metadata = { title: "Create an account", description: "Join GU Lost & Found 2.0 to report and recover items on the Gauhati University campus." };
+export const metadata: Metadata = { title: "Create an account", description: "Join Lost & Found, GU to report and recover items on the Gauhati University campus." };
 export const dynamic = "force-dynamic";
 
 export default async function RegisterPage({ searchParams }: { searchParams: { error?: string } }) {

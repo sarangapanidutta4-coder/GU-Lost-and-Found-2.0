@@ -12,7 +12,7 @@ export default function AdminLoginPage({ searchParams }: { searchParams: { next?
   return (
     <>
       <SetupBanner />
-      <AuthShell showLogo title="Admin sign in" description="Restricted to GU Lost & Found moderators." footer={<Link href="/" className="font-semibold text-cyan-700 hover:underline">Back to the site</Link>}>
+      <AuthShell showLogo title="Admin sign in" description="Restricted to Lost & Found, GU moderators." footer={<Link href="/" className="font-semibold text-cyan-700 hover:underline">Back to the site</Link>}>
         {searchParams.error === "forbidden" && <div className="mb-4"><FormMessage error="This account does not have administrator access." /></div>}
         <LoginForm admin next={safeNext(searchParams.next, "/admin")} />
       </AuthShell>
