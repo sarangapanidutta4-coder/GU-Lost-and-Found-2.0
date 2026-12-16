@@ -1,4 +1,4 @@
-# GU Lost & Found 2.0
+# Lost & Found, GU
 
 > **Find. Report. Recover.** A community-powered lost-and-found platform for Gauhati University, Guwahati, Assam.
 

@@ -49,7 +49,7 @@ export function ItemActions(p: Props) {
   };
 
   const url = typeof window !== "undefined" ? `${window.location.origin}/items/${p.itemId}` : `/items/${p.itemId}`;
-  const shareLine = `${p.title} — GU Lost & Found 2.0`;
+  const shareLine = `${p.title} — Lost & Found, GU`;
   const shareSub = `${p.type === "found" ? "Found" : "Lost"} near ${p.locationName}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { toast("Could not copy the link.", "error"); }

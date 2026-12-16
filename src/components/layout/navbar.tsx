@@ -8,12 +8,12 @@ import { DesktopLinks } from "@/components/layout/nav-links";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="GU Lost & Found 2.0 home">
+    <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="Lost & Found, GU home">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-navy-100 bg-white p-0.5 shadow-sm">
         <Image src="/gu-lost-found-logo.png" alt="" aria-hidden width={48} height={48} priority={!light} className="h-full w-full object-contain" />
       </span>
       <span className={`font-display text-[15px] font-extrabold leading-tight tracking-tight ${light ? "text-white" : "text-navy-900"}`}>
-        GU LOST &amp; FOUND <span className="text-cyan-500">2.0</span>
+        LOST &amp; FOUND, GU
       </span>
     </Link>
   );

@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { next
       authMode="login"
       title="Welcome back"
       description="Log in to report items, track claims and see notifications."
-      footer={<>New to GU Lost &amp; Found? <Link href="/register" className="font-semibold text-cyan-700 hover:underline">Create an account</Link></>}
+      footer={<>New to Lost &amp; Found, GU? <Link href="/register" className="font-semibold text-cyan-700 hover:underline">Create an account</Link></>}
     >
       {searchParams.error === "link" && <div className="mb-4"><FormMessage error="That link has expired or was already used. Please log in or request a new one." /></div>}
       {searchParams.error === "oauth" && <div className="mb-4"><FormMessage error="Google sign-in was cancelled or failed. Check Google provider and redirect URL settings in Supabase, then try again." /></div>}

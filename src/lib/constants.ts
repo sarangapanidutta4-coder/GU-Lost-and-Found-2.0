@@ -1,8 +1,8 @@
 import type { ClaimStatus, ItemStatus, ItemType } from "@/types";
 
 export const SITE = {
-  name: "GU Lost & Found 2.0",
-  short: "GU Lost & Found",
+  name: "Lost & Found, GU",
+  short: "Lost & Found, GU",
   tagline: "Lost something? Found something? Let’s bring it back home.",
   shortTagline: "Find. Report. Recover.",
   description:
