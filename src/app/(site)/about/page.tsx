@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="relative w-full max-w-[300px]">
             <div className="overflow-hidden rounded-[1.75rem] border-4 border-white/90 bg-white shadow-2xl">
               <Image
-                src="/images/sarangapani-dutta.jpg"
+                src="/sarangapani-dutta.jpeg"
                 alt="Sarangapani Dutta"
                 width={600}
                 height={750}
