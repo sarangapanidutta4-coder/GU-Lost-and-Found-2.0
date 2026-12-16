@@ -19,7 +19,7 @@ export function MobileNav({ loggedIn, unread }: { loggedIn: boolean; unread: num
       <ul className="mx-auto grid max-w-md grid-cols-5 items-end px-2">
         {items.map((it) => (
           <li key={it.label} className="flex justify-center">
-            <Link href={it.href} aria-current={it.active ? "page" : undefined} className="relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-2 text-[11px] font-semibold">
+            <Link href={it.href} prefetch aria-current={it.active ? "page" : undefined} className="relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-2 text-[11px] font-semibold">
               {it.primary ? (
                 <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-cyan-600 text-white shadow-lift ring-4 ring-white">
                   <it.icon className="h-6 w-6" aria-hidden />

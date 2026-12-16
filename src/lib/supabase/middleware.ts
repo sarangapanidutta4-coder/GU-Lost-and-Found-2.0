@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isConfigured } from "@/lib/env";
+import { hasSupabaseAuthCookie } from "@/lib/supabase/cookies";
 
 const PROTECTED = ["/dashboard", "/report", "/admin"];
 const PUBLIC_ADMIN = ["/admin/login"];
@@ -9,6 +10,7 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   if (!isConfigured()) return response;
+  if (!hasSupabaseAuthCookie(request.cookies.getAll())) return response;
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

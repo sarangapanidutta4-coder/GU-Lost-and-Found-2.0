@@ -8,7 +8,7 @@ import { DesktopLinks } from "@/components/layout/nav-links";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="Lost & Found, GU home">
+    <Link href="/" prefetch className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="Lost & Found, GU home">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-navy-100 bg-white p-0.5 shadow-sm">
         <Image src="/gu-lost-found-logo.png" alt="" aria-hidden width={48} height={48} priority={!light} className="h-full w-full object-contain" />
       </span>
@@ -29,7 +29,7 @@ export function Navbar({ context }: { context: CurrentProfileContext }) {
         <Logo />
         <DesktopLinks />
         <div className="flex items-center gap-2">
-          <Link href="/browse" aria-label="Search items" className="hidden h-10 w-10 items-center justify-center rounded-xl text-navy-700 hover:bg-navy-50 md:flex">
+          <Link href="/browse" prefetch aria-label="Search items" className="hidden h-10 w-10 items-center justify-center rounded-xl text-navy-700 hover:bg-navy-50 md:flex">
             <Search className="h-5 w-5" />
           </Link>
 
@@ -38,14 +38,14 @@ export function Navbar({ context }: { context: CurrentProfileContext }) {
               <Plus className="h-4 w-4" aria-hidden /> Report Item <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
             </summary>
             <div className="absolute right-0 mt-2 w-56 rounded-xl bg-white p-1.5 shadow-lift ring-1 ring-navy-100">
-              <Link href="/report/lost" className={menuItem}><FileSearch className="h-4 w-4 text-orange-600" /> I lost something</Link>
-              <Link href="/report/found" className={menuItem}><PackageSearch className="h-4 w-4 text-cyan-600" /> I found something</Link>
+              <Link href="/report/lost" prefetch className={menuItem}><FileSearch className="h-4 w-4 text-orange-600" /> I lost something</Link>
+              <Link href="/report/found" prefetch className={menuItem}><PackageSearch className="h-4 w-4 text-cyan-600" /> I found something</Link>
             </div>
           </details>
 
           {user ? (
             <>
-              <Link href="/dashboard/notifications" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} className="relative flex h-10 w-10 items-center justify-center rounded-xl text-navy-700 hover:bg-navy-50">
+              <Link href="/dashboard/notifications" prefetch aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} className="relative flex h-10 w-10 items-center justify-center rounded-xl text-navy-700 hover:bg-navy-50">
                 <Bell className="h-5 w-5" />
                 {unread > 0 && <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">{unread > 9 ? "9+" : unread}</span>}
               </Link>
@@ -58,11 +58,11 @@ export function Navbar({ context }: { context: CurrentProfileContext }) {
                     <p className="truncate text-sm font-semibold text-navy-900">{profile?.full_name || "Your account"}</p>
                     <p className="truncate text-xs text-navy-500">{user.email}</p>
                   </div>
-                  <Link href="/dashboard" className={menuItem}><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
-                  <Link href="/dashboard/reports" className={menuItem}><FileSearch className="h-4 w-4" /> My Reports</Link>
-                  <Link href="/dashboard/claims" className={menuItem}><ShieldCheck className="h-4 w-4" /> My Claims</Link>
-                  <Link href="/dashboard/profile" className={menuItem}><User className="h-4 w-4" /> Profile</Link>
-                  {isAdmin && <Link href="/admin" className={menuItem}><ShieldCheck className="h-4 w-4 text-cyan-600" /> Admin area</Link>}
+                  <Link href="/dashboard" prefetch className={menuItem}><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
+                  <Link href="/dashboard/reports" prefetch className={menuItem}><FileSearch className="h-4 w-4" /> My Reports</Link>
+                  <Link href="/dashboard/claims" prefetch className={menuItem}><ShieldCheck className="h-4 w-4" /> My Claims</Link>
+                  <Link href="/dashboard/profile" prefetch className={menuItem}><User className="h-4 w-4" /> Profile</Link>
+                  {isAdmin && <Link href="/admin" prefetch className={menuItem}><ShieldCheck className="h-4 w-4 text-cyan-600" /> Admin area</Link>}
                   <form action="/auth/signout" method="post">
                     <button type="submit" className={`${menuItem} w-full text-left`}><LogOut className="h-4 w-4" /> Log out</button>
                   </form>
@@ -71,8 +71,8 @@ export function Navbar({ context }: { context: CurrentProfileContext }) {
             </>
           ) : (
             <>
-              <Link href="/login" className={buttonStyles({ variant: "ghost", className: "hidden md:inline-flex" })}>Log in</Link>
-              <Link href="/register" className={buttonStyles({ variant: "primary", size: "sm", className: "md:h-11 md:px-5" })}>
+              <Link href="/login" prefetch className={buttonStyles({ variant: "ghost", className: "hidden md:inline-flex" })}>Log in</Link>
+              <Link href="/register" prefetch className={buttonStyles({ variant: "primary", size: "sm", className: "md:h-11 md:px-5" })}>
                 <UserRound className="h-4 w-4 md:hidden" aria-hidden /> <span>Sign up</span>
               </Link>
             </>

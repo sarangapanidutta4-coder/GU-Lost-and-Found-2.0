@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseAuthCookie } from "@/lib/supabase/cookies";
 import { isConfigured } from "@/lib/env";
 import type { Profile } from "@/types";
 
@@ -13,6 +15,9 @@ export interface CurrentProfileContext {
 
 export const getCurrentProfile = cache(async (): Promise<CurrentProfileContext> => {
   if (!isConfigured()) return { user: null, profile: null, isAdmin: false, unreadCount: 0 };
+  if (!hasSupabaseAuthCookie(cookies().getAll())) {
+    return { user: null, profile: null, isAdmin: false, unreadCount: 0 };
+  }
   const supabase = createClient();
   const {
     data: { user },
