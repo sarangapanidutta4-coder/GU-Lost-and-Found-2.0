@@ -21,7 +21,7 @@ export function DashboardNav() {
           const active = t.href === "/dashboard" ? path === t.href : path.startsWith(t.href);
           return (
             <li key={t.href}>
-              <Link href={t.href} aria-current={active ? "page" : undefined} className={cn("block rounded-xl px-4 py-2 text-sm font-semibold transition", active ? "bg-navy-900 text-white" : "text-navy-700 hover:bg-navy-50")}>
+              <Link href={t.href} prefetch aria-current={active ? "page" : undefined} className={cn("block rounded-xl px-4 py-2 text-sm font-semibold transition", active ? "bg-navy-900 text-white" : "text-navy-700 hover:bg-navy-50")}>
                 {t.label}
               </Link>
             </li>

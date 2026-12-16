@@ -16,10 +16,12 @@ export const dynamic = "force-dynamic";
 export default async function MyClaimsPage() {
   const { user } = await requireUser("/dashboard/claims");
   const [mine, received] = await Promise.all([getMyClaims(user.id), getClaimsReceived(user.id)]);
-  const proofs = await signProofs(received);
-  const contacts = Object.fromEntries(
-    await Promise.all(mine.filter((c) => c.status === "approved").map(async (c) => [c.id, await getRevealedContact(c.item_id)] as const))
-  );
+  const [proofs, contacts] = await Promise.all([
+    signProofs(received),
+    Promise.all(
+      mine.filter((c) => c.status === "approved").map(async (c) => [c.id, await getRevealedContact(c.item_id)] as const)
+    ).then(Object.fromEntries),
+  ]);
 
   return (
     <div className="space-y-12">
