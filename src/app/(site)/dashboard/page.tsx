@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bell, ClipboardList, FileSearch, PackageSearch, PartyPopper, Plus, Search, ShieldQuestion, ShieldCheck, Sparkles } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireUserContext } from "@/lib/auth";
 import { getClaimsReceived, getMatches, getMyClaims, getMyItems, getMyStats, getNotifications } from "@/services/user";
 import { StatsCard } from "@/components/ui/misc";
 import { buttonStyles } from "@/components/ui/button";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Dashboard", robots: { index: false }
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const { user, profile, isAdmin } = await requireUser("/dashboard");
+  const { user, profile, isAdmin } = await requireUserContext("/dashboard");
   const [stats, matches, items, notifications, claims, received] = await Promise.all([
     getMyStats(user.id),
     getMatches(user.id),

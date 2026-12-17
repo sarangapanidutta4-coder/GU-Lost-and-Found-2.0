@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReportForm } from "@/components/items/report-form";
 import { ReportTypeTabs } from "@/components/items/report-type-tabs";
 import { PageHeader } from "@/components/ui/misc";
-import { requireUser } from "@/lib/auth";
+import { requireUserProfile } from "@/lib/auth";
 import { reportDefaults } from "@/lib/report-defaults";
 import { getCategories } from "@/services/items";
 
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ReportFoundPage() {
   const [{ profile, user }, categories] = await Promise.all([
-    requireUser("/report/found"),
+    requireUserProfile("/report/found"),
     getCategories(),
   ]);
   return (

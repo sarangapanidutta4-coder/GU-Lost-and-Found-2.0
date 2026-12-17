@@ -29,11 +29,11 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // getUser() validates the JWT with Supabase (don't trust getSession() on the server).
+  // getClaims() validates signed JWTs locally when the project uses asymmetric keys.
   let user = null;
   try {
-    const { data } = await supabase.auth.getUser();
-    user = data.user;
+    const { data, error } = await supabase.auth.getClaims();
+    if (!error && typeof data?.claims.sub === "string") user = data.claims.sub;
   } catch {
     user = null;
   }

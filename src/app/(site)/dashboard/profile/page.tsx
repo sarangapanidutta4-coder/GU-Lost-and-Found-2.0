@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BadgeCheck } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireUserProfile } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { ProfileForm } from "@/components/items/profile-form";
 import { PageHeader } from "@/components/ui/misc";
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
   const [{ user, profile }, settings] = await Promise.all([
-    requireUser("/dashboard/profile"),
+    requireUserProfile("/dashboard/profile"),
     getSettings(),
   ]);
   const domain = user.email?.split("@")[1]?.toLowerCase() ?? "";
