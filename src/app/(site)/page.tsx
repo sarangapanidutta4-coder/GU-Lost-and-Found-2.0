@@ -34,29 +34,6 @@ export default async function HomePage() {
     <>
       <HomeHero featured={recent[0]} />
 
-      <section className="container-page mx-auto mt-8 max-w-[1400px] sm:mt-10" aria-label="Quick search">
-        <div className="rounded-3xl border border-white bg-white p-4 shadow-lift ring-1 ring-navy-100 sm:p-6 lg:p-7">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-cyan-700">Campus search</p>
-              <h2 className="mt-1 font-display text-xl font-extrabold text-navy-900 sm:text-2xl">Find a report fast</h2>
-            </div>
-            <Link href="/browse" className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-700 transition hover:text-cyan-700">
-              Browse all reports <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-          <SearchBar large />
-          <nav className="mt-4 flex flex-wrap items-center gap-2" aria-label="Popular searches">
-            <span className="mr-1 text-xs font-semibold text-navy-500">Popular:</span>
-            {quickSearches.map((term) => (
-              <Link key={term.label} href={term.href} className="rounded-full bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-700 transition hover:bg-cyan-50 hover:text-cyan-700">
-                {term.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </section>
-
       <section className="container-page mx-auto mt-14 max-w-[1400px] sm:mt-16" aria-label="Live statistics">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -107,6 +84,29 @@ export default async function HomePage() {
           <Link href="/browse" className={buttonStyles({ variant: "outline" })}>View all reports <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
         <ItemGrid items={recent} emptyTitle="No reports yet." />
+      </section>
+
+      <section className="container-page mx-auto mt-16 max-w-[1400px] sm:mt-20" aria-label="Quick search">
+        <div className="rounded-3xl border border-white bg-white p-4 shadow-lift ring-1 ring-navy-100 sm:p-6 lg:p-7">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-cyan-700">Campus search</p>
+              <h2 className="mt-1 font-display text-xl font-extrabold text-navy-900 sm:text-2xl">Find a report fast</h2>
+            </div>
+            <Link href="/browse" className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-700 transition hover:text-cyan-700">
+              Browse all reports <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+          <SearchBar large />
+          <nav className="mt-4 flex flex-wrap items-center gap-2" aria-label="Popular searches">
+            <span className="mr-1 text-xs font-semibold text-navy-500">Popular:</span>
+            {quickSearches.map((term) => (
+              <Link key={term.label} href={term.href} className="rounded-full bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-700 transition hover:bg-cyan-50 hover:text-cyan-700">
+                {term.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </section>
 
       <section className="container-page mx-auto mb-16 mt-16 max-w-[1400px] sm:mb-20 sm:mt-20">
