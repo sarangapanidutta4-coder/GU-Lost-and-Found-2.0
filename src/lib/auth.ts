@@ -31,29 +31,39 @@ const getProfileForUser = cache(async (userId: string): Promise<Profile | null> 
   return (data as Profile) ?? null;
 });
 
-export const getCurrentProfile = cache(async (): Promise<CurrentProfileContext> => {
+export const isAdminUser = cache(async (userId: string): Promise<boolean> => {
+  if (!isConfigured()) return false;
+  const { data } = await createClient().from("admin_users").select("user_id").eq("user_id", userId).maybeSingle();
+  return !!data;
+});
+
+export const getItemViewer = cache(async () => {
   const user = await getAuthenticatedUser();
-  if (!user) return { user: null, profile: null, isAdmin: false, unreadCount: 0 };
+  if (!user) return { user: null, profile: null, isAdmin: false };
+
+  const [profile, isAdmin] = await Promise.all([
+    getProfileForUser(user.id),
+    isAdminUser(user.id),
+  ]);
+  return { user, profile, isAdmin };
+});
+
+export const getCurrentProfile = cache(async (): Promise<CurrentProfileContext> => {
+  const viewer = await getItemViewer();
+  if (!viewer.user) return { ...viewer, unreadCount: 0 };
 
   const supabase = createClient();
   const unreadCount = Promise.resolve(
     supabase
       .from("notifications")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
+      .eq("user_id", viewer.user.id)
       .eq("is_read", false)
       .then(({ count }) => count ?? 0)
   ).catch(() => 0);
-  const [profile, { data: admin }, unread] = await Promise.all([
-    getProfileForUser(user.id),
-    supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle(),
-    unreadCount,
-  ]);
   return {
-    user,
-    profile,
-    isAdmin: !!admin,
-    unreadCount: unread,
+    ...viewer,
+    unreadCount: await unreadCount,
   };
 });
 
@@ -85,8 +95,7 @@ export async function requireUserContext(next = "/dashboard") {
 export async function requireAdmin() {
   const user = await getAuthenticatedUser();
   if (!user) redirect("/admin/login");
-  const { data: admin } = await createClient().from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
-  if (!admin) redirect("/admin/login?error=forbidden");
+  if (!(await isAdminUser(user.id))) redirect("/admin/login?error=forbidden");
   return { user };
 }
 
