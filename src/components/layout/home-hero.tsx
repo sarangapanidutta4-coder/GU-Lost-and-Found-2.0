@@ -34,13 +34,13 @@ export function HomeHero({ featured }: { featured?: Item }) {
             Report lost items, discover found belongings, and help fellow GU students reunite with what matters across campus.
           </p>
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-            <Link href="/report/lost" className={buttonStyles({ variant: "accent", size: "lg", className: "w-full sm:w-auto" })}>
+            <Link href="/report/lost" prefetch className={buttonStyles({ variant: "accent", size: "lg", className: "w-full sm:w-auto" })}>
               <FileSearch className="h-5 w-5" aria-hidden /> Report Lost Item
             </Link>
-            <Link href="/report/found" className={buttonStyles({ variant: "outline", size: "lg", className: "w-full border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white sm:w-auto" })}>
+            <Link href="/report/found" prefetch className={buttonStyles({ variant: "outline", size: "lg", className: "w-full border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white sm:w-auto" })}>
               <PackageSearch className="h-5 w-5" aria-hidden /> Report Found Item
             </Link>
-            <Link href="/browse" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white transition hover:bg-white/10 hover:text-white sm:justify-start">
+            <Link href="/browse" prefetch className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white transition hover:bg-white/10 hover:text-white sm:justify-start">
               Search Lost &amp; Found <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

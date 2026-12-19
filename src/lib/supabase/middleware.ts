@@ -10,6 +10,9 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   if (!isConfigured()) return response;
+  const path = request.nextUrl.pathname;
+  const needsAuth = PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) && !PUBLIC_ADMIN.includes(path);
+  if (!needsAuth) return response;
   if (!hasSupabaseAuthCookie(request.cookies.getAll())) return response;
 
   const supabase = createServerClient(
@@ -29,19 +32,16 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // getClaims() validates signed JWTs locally when the project uses asymmetric keys.
-  let user = null;
+  // Use the local session only to choose the redirect; protected pages verify claims server-side.
+  let hasSession = false;
   try {
-    const { data, error } = await supabase.auth.getClaims();
-    if (!error && typeof data?.claims.sub === "string") user = data.claims.sub;
+    const { data } = await supabase.auth.getSession();
+    hasSession = !!data.session?.user;
   } catch {
-    user = null;
+    hasSession = false;
   }
 
-  const path = request.nextUrl.pathname;
-  const needsAuth = PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) && !PUBLIC_ADMIN.includes(path);
-
-  if (needsAuth && !user) {
+  if (!hasSession) {
     const url = request.nextUrl.clone();
     url.pathname = path.startsWith("/admin") ? "/admin/login" : "/login";
     url.search = "";
